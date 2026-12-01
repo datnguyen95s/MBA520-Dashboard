@@ -1,0 +1,158 @@
+=====================================================================
+ BUS 520 – INVESTMENT PORTFOLIO ANALYTICS DASHBOARD
+ Hướng dẫn sử dụng & Tài liệu kỹ thuật / User Manual & Build Notes
+ Phiên bản / Version: 1.0 – 01/12/2026
+ Link chạy trực tuyến / Live: https://bus520.fly.dev
+=====================================================================
+
+PHẦN A – TIẾNG VIỆT
+---------------------------------------------------------------------
+
+1. DASHBOARD NÀY LÀ GÌ?
+   Dashboard tương tác cho dự án nhóm BUS 520 (EIU MBA): danh mục 10 cổ phiếu
+   VCB, TCB, MBB, VIC, GMD, FPT, SSI, GAS, MWG, VNM; vốn 10 tỷ VND.
+   - Dữ liệu ước lượng: 01/01/2024 – 30/09/2026 (Step 1–3B, không look-ahead bias).
+   - Dữ liệu theo dõi hiệu suất: 01/10/2026 – 30/11/2026 (Step 4).
+   - Viết hoàn toàn bằng Python: Streamlit (giao diện) + Plotly (biểu đồ)
+     + SciPy (tối ưu Markowitz) + NumPy/pandas (tính toán).
+   - Song ngữ Việt / Anh (chọn ở đầu thanh bên trái).
+
+2. CÁCH MỞ
+   - Mở trình duyệt và vào https://bus520.fly.dev
+   - Lần mở đầu tiên có thể chờ 5–10 giây (máy chủ tự ngủ khi không dùng để
+     tiết kiệm chi phí và tự thức dậy khi có người truy cập).
+
+3. THANH THAM SỐ (BÊN TRÁI)
+   - Ngôn ngữ: Tiếng Việt / English.
+   - Vốn ủy thác (tỷ VND): mặc định 10.
+   - Hệ số ngại rủi ro A: 1,0 – 6,0 (mặc định 2,0 theo IPS).
+   - Trần tỷ trọng / mã: mặc định 30%.   - Trần tỷ trọng / ngành: mặc định 50%.
+   - Lãi suất phi rủi ro Rf: mặc định 3,2%/năm (nhóm thay bằng lợi suất TPCP
+     2 năm tại 30/09/2026 khi đã có số liệu chính thức).
+   - Tỷ trọng danh mục theo dõi: "Tối ưu Markowitz" (tự tính) hoặc
+     "Tỷ trọng mẫu trong bản thảo" (12/9/9/15/10/10/15/10/5/5%).
+   - Ngưỡng lệch tái cân bằng (±5 điểm %), ngưỡng cắt lỗ (-30%),
+     phí môi giới (0,15%/chiều), thuế bán (0,1%).
+   Mọi thay đổi được tính lại ngay lập tức.
+
+4. TAB 1 – CLIENT IPS & ALLOCATION
+   - Thẻ KPI tóm tắt IPS (vốn, mục tiêu 20%/năm, cắt lỗ, rà soát 15 ngày, ESG).
+   - Biểu đồ donut theo cổ phiếu và sunburst ngành → cổ phiếu.
+   - Bảng 10 mã: tỷ trọng, giá trị VND, giá 30/09 trong bản thảo vs giá thực tế,
+     giá hợp lý, upside tính lại, E(R), σ, beta, luận điểm đầu tư.
+   !! LƯU Ý: giá 30/09 trong bản thảo khác nhiều so với giá thực tế
+      (ví dụ VCB 92.500 vs 58.000; VIC 43.100 vs 227.900; FPT 132.000 vs 61.583).
+      Nhóm nên cập nhật bảng giá & upside trong báo cáo.
+
+5. TAB 2 – PERFORMANCE ATTRIBUTION PANEL
+   - Đường tăng trưởng tích lũy (gốc 100) danh mục vs VN30, có 4 mốc rà soát
+     15 ngày (15/10, 30/10, 15/11, 30/11) và đường ngưỡng cắt lỗ.
+   - Bảng chỉ số: lợi suất tích lũy, quy đổi năm, σ, Sharpe, Beta, Treynor,
+     Jensen's Alpha, Tracking Error, Information Ratio, Max Drawdown.
+   - Nhật ký rà soát 15 ngày: tính từ dữ liệu thực; tự tái cân bằng nếu có mã
+     lệch quá ngưỡng, tính phí và thuế.
+   - Brinson attribution: Allocation / Selection / Interaction theo nhóm ngành
+     so với VN30 (VN30 tái tạo theo tỷ trọng dự báo Q3/2026 của ACBS).
+   !! Kết quả thực tế (tỷ trọng tối ưu, đến 30/11): danh mục -4,98% vs VN30 -7,62%;
+      không mốc nào cần tái cân bằng. Nhật ký trong bản thảo (Kỳ 1–2 tái cân bằng)
+      chưa khớp dữ liệu thực – nhóm nên cập nhật.
+
+6. TAB 3 – SCENARIO STRESS-TESTING MODULE
+   - Chọn kịch bản: Cơ sở; Cú sốc giá dầu Hormuz; Fed +1,5% (tương quan → 0,85);
+     Khủng hoảng thanh khoản.
+   - Đường biên hiệu quả, CAL, GMVP, Tangency, Client Optimal (y*) và đám mây
+     danh mục ngẫu nhiên thỏa IPS cập nhật khi đổi kịch bản hoặc kéo thanh trượt.
+   - Bảng so sánh GMVP / Tangency / Client / Max-Utility / VN30 và biểu đồ
+     tỷ trọng tối ưu theo kịch bản.
+   Mẹo Q&A: khi giảng viên hỏi "nếu khách hàng ngại rủi ro hơn?" → kéo A lên 4–6;
+   "nếu giá dầu tăng?" → chọn Cú sốc Hormuz; cho thấy đường biên và tỷ trọng dịch chuyển.
+
+7. CÁCH DASHBOARD ĐƯỢC XÂY DỰNG (PHƯƠNG PHÁP)
+   - Giá: VNDirect, giá đóng cửa đã điều chỉnh cổ tức/chia tách (scripts/fetch_data.py).
+   - E(R) = trung bình lợi suất ngày × 252; hiệp phương sai mẫu (COVARIANCE.S) × 252.
+   - Tối ưu: scipy.optimize.minimize (SLSQP) với ràng buộc IPS:
+     w_i ≥ 0, Σw_i = 1, w_i ≤ trần/mã, Σ ngành ≤ trần/ngành.
+     Tangency = max Sharpe; GMVP = min phương sai; đường biên = min phương sai
+     tại từng mức lợi suất mục tiêu; Max-U = max E(R) − 0,5·A·σ².
+   - y* = [E(R_T) − Rf] / (A·σ_T²); IPS chặn y* ≤ 100% (không margin).
+   - Theo dõi: mua tại giá đóng cửa 30/09 (có phí), rà soát 4 mốc, tái cân bằng nếu
+     |lệch| > ngưỡng, kiểm tra cắt lỗ hằng ngày.
+   - Chỉ số: Sharpe = (Rp−Rf)/σp; Treynor = (Rp−Rf)/βp;
+     Alpha = Rp − [Rf + βp(Rm−Rf)]; IR = (Rp−Rb)/TE; MDD = max sụt giảm từ đỉnh.
+   - Kịch bản stress test định nghĩa trong engine.py (SCENARIOS) – có thể chỉnh.
+
+8. CẤU TRÚC MÃ NGUỒN (file zip)
+   app.py              Giao diện Streamlit (3 tab, song ngữ, giao diện tối)
+   engine.py           Toàn bộ logic tài chính (ước lượng, tối ưu, theo dõi, Brinson)
+   i18n.py             Chuỗi ngôn ngữ Việt / Anh
+   data/prices.json    Giá điều chỉnh 2024-01-02 → 2026-11-30 (10 mã + VN30 + rổ VN30)
+   scripts/fetch_data.py  Tải lại dữ liệu từ VNDirect
+   test_engine.py, test_app.py  Kiểm thử tự động
+   requirements.txt, Dockerfile, fly.toml, .streamlit/config.toml  Cài đặt & triển khai
+
+9. CHẠY TRÊN MÁY CÁ NHÂN
+   - Cài Python 3.11+ (python.org).
+   - Giải nén file zip, mở Terminal/Command Prompt tại thư mục đó:
+       pip install -r requirements.txt
+       streamlit run app.py
+   - Mở trình duyệt: http://localhost:8080
+   - Cập nhật dữ liệu mới: python scripts/fetch_data.py
+
+10. LƯU Ý HỌC THUẬT
+   Mọi kết quả là giả định làm việc phục vụ học tập, không phải khuyến nghị đầu tư.
+   Nhóm nên kiểm tra lại số liệu và trích dẫn nguồn (VNDirect, ACBS, HNX) trong báo cáo.
+
+
+PART B – ENGLISH
+---------------------------------------------------------------------
+
+1. WHAT IT IS
+   Interactive dashboard for the BUS 520 (EIU MBA) group project: 10 stocks
+   (VCB, TCB, MBB, VIC, GMD, FPT, SSI, GAS, MWG, VNM), VND 10bn mandate.
+   Estimation 01/01/2024–30/09/2026; performance tracking 01/10/2026–30/11/2026.
+   Built entirely in Python: Streamlit + Plotly + SciPy + NumPy/pandas. Vietnamese/English UI.
+
+2. OPEN IT
+   https://bus520.fly.dev — the first visit may take 5–10 seconds while the server wakes up.
+
+3. SIDEBAR PARAMETERS
+   Language; mandate size; risk aversion A (1–6, default 2); max weight per stock (30%)
+   and per sector (50%); risk-free rate (default 3.2% – replace with the 2-year VGB yield
+   at 30/09/2026); weights tracked (Markowitz optimal or the draft's sample weights);
+   rebalancing band (±5 pp); stop-loss (-30%); fee (0.15% per side); sell tax (0.1%).
+   Everything recalculates instantly.
+
+4. TAB 1 – CLIENT IPS & ALLOCATION
+   KPI cards, donut and sunburst allocation charts, and the 10-stock table
+   (draft vs actual 30/09 prices, fair value, recomputed upside, E(R), σ, beta, thesis).
+   !! The draft's 30/09 prices differ a lot from actual closes (VCB 92,500 vs 58,000;
+      VIC 43,100 vs 227,900; FPT 132,000 vs 61,583). Update the report table.
+
+5. TAB 2 – PERFORMANCE ATTRIBUTION PANEL
+   Cumulative growth vs VN30 with the 4 review dates and the stop-loss line; Sharpe,
+   Beta, Treynor, Jensen's Alpha, Tracking Error, Information Ratio, Max Drawdown;
+   the 15-day review log computed from real data (auto-rebalances beyond the band,
+   with costs); Brinson attribution vs a rebuilt VN30.
+   !! Actual result (optimal weights, to 30/11): portfolio -4.98% vs VN30 -7.62%;
+      no checkpoint required rebalancing. The draft's review log should be updated.
+
+6. TAB 3 – SCENARIO STRESS-TESTING MODULE
+   Scenarios: Base; Hormuz oil shock; Fed +1.5% with correlations → 0.85; Liquidity crisis.
+   Efficient frontier, CAL, GMVP, Tangency, Client Optimal and the IPS-feasible random
+   cloud update live with the scenario and the sliders. Use it in Q&A to show how the
+   frontier and weights move.
+
+7. HOW IT WAS BUILT
+   VNDirect adjusted closes; E(R) = mean daily return × 252; sample covariance × 252;
+   scipy.optimize.minimize (SLSQP) with the IPS constraints; tangency = max Sharpe,
+   GMVP = min variance, frontier = min variance per target return, Max-U = max
+   E(R) − 0.5·A·σ²; y* = [E(R_T) − Rf] / (A·σ_T²) capped at 100%; buy at the 30/09 close,
+   4 reviews, rebalance beyond the band, daily stop-loss check; Brinson–Hood–Beebower.
+
+8. RUN IT LOCALLY
+   Install Python 3.11+, unzip, then:  pip install -r requirements.txt
+                                         streamlit run app.py   → http://localhost:8080
+   Refresh data:  python scripts/fetch_data.py
+
+All results are working assumptions for coursework, not investment advice.
+=====================================================================

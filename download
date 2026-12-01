@@ -1,0 +1,7 @@
+.git
+__pycache__
+test_*.py
+scripts
+README.md
+fly.toml
+Dockerfile
